@@ -41,11 +41,7 @@ define Device/Default
   KERNEL_IMG := zImage
   DEVICE_DTS_DIR := $(DTS_DIR)/st
   ENV_SIZE := 0x200000
-  DEVICE_PACKAGES := kmod-brcmfmac \
-		     murata-firmware-43430-sdio \
-		     murata-nvram-43430-sdio \
-		     wpad-basic-mbedtls \
-		     kmod-phy-stm32-usbphyc \
+  DEVICE_PACKAGES := kmod-phy-stm32-usbphyc \
 		     kmod-usb2 \
 		     kmod-usb-storage \
 		     kmod-usb-ledtrig-usbport \
@@ -61,6 +57,10 @@ endef
 define Device/stm32mp157c-dk2
   DEVICE_MODEL := STM32MP157C-DK2
   DEVICE_DTS := stm32mp157c-dk2
+  DEVICE_PACKAGES += kmod-brcmfmac \
+		     murata-firmware-43430-sdio \
+		     murata-nvram-43430-sdio \
+		     wpad-basic-mbedtls
   SUPPORTED_DEVICES := st,stm32mp157c-dk2 \
 		       st,stm32mp157f-dk2
 endef
@@ -69,12 +69,26 @@ define Device/stm32mp157c-dk2-scmi
   DEVICE_MODEL := STM32MP157C-DK2
   DEVICE_VARIANT := SCMI
   DEVICE_DTS := stm32mp157c-dk2-scmi
+  DEVICE_PACKAGES += kmod-brcmfmac \
+		     murata-firmware-43430-sdio \
+		     murata-nvram-43430-sdio \
+		     wpad-basic-mbedtls
   SUPPORTED_DEVICES := st,stm32mp157c-dk2-scmi \
 		       st,stm32mp157f-dk2-scmi
 endef
 
+
+define Device/stm32mp157d-atk
+  DEVICE_MODEL := STM32MP157D-ATK
+  DEVICE_VENDOR := Alientek
+  DEVICE_DTS := stm32mp157d-atk
+  DEVICE_PACKAGES += kmod-rtc-pcf8563
+  SUPPORTED_DEVICES := st,stm32mp157d-atk
+endef
+
 TARGET_DEVICES += stm32mp135f-dk \
 		  stm32mp157c-dk2 \
-		  stm32mp157c-dk2-scmi
+		  stm32mp157c-dk2-scmi \
+		  stm32mp157d-atk
 
 $(eval $(call BuildImage))

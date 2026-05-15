@@ -49,9 +49,26 @@ define Trusted-Firmware-A/stm32mp157c-dk2-scmi
   NAME:=STM32MP157C-DK2 (SCMI)
 endef
 
+
+define Trusted-Firmware-A/stm32mp157d-atk
+  $(call Trusted-Firmware-A/stm32mp1)
+  NAME:=STM32MP157D-ATK
+  DTB_FILE_NAME=stm32mp157d-atk.dtb
+endef
+
 TFA_TARGETS := stm32mp135f-dk \
 	       stm32mp157c-dk2 \
-	       stm32mp157c-dk2-scmi
+	       stm32mp157c-dk2-scmi \
+	       stm32mp157d-atk
+
+
+# Copy ATK board DTS files to TF-A fdts directory
+define Build/Prepare
+	$(call Build/Prepare/Default)
+	$(CP) $(CURDIR)/dts-atk/stm32mp157d-atk-tfa.dts $(PKG_BUILD_DIR)/fdts/stm32mp157d-atk.dts
+	$(CP) $(CURDIR)/dts-atk/stm32mp157d-atk-fw-config.dts $(PKG_BUILD_DIR)/fdts/
+	$(CP) $(CURDIR)/dts-atk/dt-bindings $(PKG_BUILD_DIR)/include/
+endef
 
 TFA_MAKE_FLAGS += \
 		ARCH=aarch32 AARCH32_SP=optee \

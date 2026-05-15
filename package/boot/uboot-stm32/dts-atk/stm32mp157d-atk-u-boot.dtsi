@@ -1,0 +1,14 @@
+// SPDX-License-Identifier: GPL-2.0+ OR BSD-3-Clause
+/*
+ * Copyright (C) STMicroelectronics 2018
+ *
+ * Alientek ATK-MP157 board U-Boot device tree include
+ */
+
+#include "stm32mp15-u-boot.dtsi"
+
+/ {
+	binman: binman {
+		multiple-images;
+	};
+};

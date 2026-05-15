@@ -1,5 +1,6 @@
 #!/bin/sh
 # Copyright (C) 2024 Bootlin
+# Modified: added raw mode fallback (TF-A at sector 128)
 
 set -ex
 [ $# -eq 8 ] || {
@@ -29,6 +30,7 @@ ROOTFSOFFSET="$((${9} / 512))"
 ROOTFSSIZE="$((${10} / 512))"
 
 dd bs=512 if="${FSBL}" of="${OUTPUT}" seek="${FSBLAOFFSET}" conv=notrunc
+dd bs=512 if="${FSBL}" of="${OUTPUT}" seek=128 conv=notrunc
 dd bs=512 if="${FIP}"  of="${OUTPUT}" seek="${FIPOFFSET}" conv=notrunc
 dd bs=512 if=/dev/zero of="${OUTPUT}" seek="${ENVOFFSET}" count="${ENVSIZE}" conv=notrunc
 dd bs=512 if="${BOOTFS}" of="${OUTPUT}" seek="${BOOTFSOFFSET}" conv=notrunc

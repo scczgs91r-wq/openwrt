@@ -51,14 +51,32 @@ define U-Boot/stm32mp157c-dk2-scmi
   DEVICE_TREE:=stm32mp157c-dk2-scmi
 endef
 
+
+define U-Boot/stm32mp157d-atk
+  $(call U-Boot/stm32mp15)
+  NAME:=STM32MP157D-ATK
+  DEVICE_TREE:=stm32mp157d-atk
+endef
+
 UBOOT_TARGETS := \
 		 stm32mp135f-dk \
 		 stm32mp157c-dk2 \
-		 stm32mp157c-dk2-scmi
+		 stm32mp157c-dk2-scmi \
+		 stm32mp157d-atk
 
+
+# Copy ATK board DTS files to U-Boot dts/upstream directory
 UBOOT_MAKE_FLAGS += DEVICE_TREE=st/$(DEVICE_TREE)
 
+define Build/Prepare
+	$(call Build/Prepare/Default)
+	$(CP) $(CURDIR)/dts-atk/stm32mp157d-atk.dts $(PKG_BUILD_DIR)/dts/upstream/src/arm/st/
+	$(CP) $(CURDIR)/dts-atk/stm32mp157d-atk.dtsi $(PKG_BUILD_DIR)/dts/upstream/src/arm/st/
+	$(CP) $(CURDIR)/dts-atk/stm32mp157d-atk-u-boot.dtsi $(PKG_BUILD_DIR)/arch/arm/dts/
+endef
+
 UBOOT_CUSTOMIZE_CONFIG := \
+	--disable BINMAN \
 	--disable TOOLS_MKEFICAPSULE
 
 define Build/InstallDev

@@ -40,16 +40,31 @@ define Optee-os/stm32mp157c-dk2
   PLAT_FLAVOR:=157C_DK2
 endef
 
-define Optee-os/stm32mp157c-dk2-scmi
+define Optee-os/stm32mp157c-dk2-scmi \
+		stm32mp157d-atk
   $(call Optee-os/stm32mp1)
   NAME:=STM32MP157C-DK2 (SCMI)
   PLAT_FLAVOR:=157C_DK2_SCMI
 endef
 
+define Optee-os/stm32mp157d-atk
+  $(call Optee-os/stm32mp1)
+  NAME:=STM32MP157D-ATK
+  PLAT_FLAVOR:=157D_ATK
+endef
+
 OPTEE_TARGETS := \
 		 stm32mp135f-dk \
 		 stm32mp157c-dk2 \
-		 stm32mp157c-dk2-scmi
+		 stm32mp157c-dk2-scmi \
+		stm32mp157d-atk
+
+
+define Build/Prepare/stm32mp157d-atk
+	$(call Build/Prepare/Default)
+	$(CP) $(CURDIR)/src/core/arch/arm/dts/stm32mp157d-atk.dts $(PKG_BUILD_DIR)/core/arch/arm/dts/
+	$(CP) $(CURDIR)/src/core/arch/arm/plat-stm32mp1/conf.mk $(PKG_BUILD_DIR)/core/arch/arm/plat-stm32mp1/
+endef
 
 define Package/optee-os/install/default
 endef
